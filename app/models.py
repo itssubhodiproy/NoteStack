@@ -1,4 +1,13 @@
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey, Text, UniqueConstraint
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    DateTime,
+    Boolean,
+    ForeignKey,
+    Text,
+    UniqueConstraint,
+)
 from app.db import Base
 from datetime import datetime, UTC
 from enum import Enum
@@ -41,7 +50,9 @@ class Note(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    folder_id = Column(Integer, ForeignKey("folders.id"), nullable=False)
+    folder_id = Column(
+        Integer, ForeignKey("folders.id", ondelete="CASCADE"), nullable=False
+    )
     title = Column(String, nullable=False, default="Untitled File")
     content = Column(Text, default="")
     pinned = Column(Boolean, nullable=False, default=False)
