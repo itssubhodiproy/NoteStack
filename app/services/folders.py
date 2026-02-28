@@ -28,3 +28,10 @@ def get_folder_or_404(folder_id: int, db: Session, current_user: User) -> Folder
     if folder.user_id != current_user.id:
         raise HTTPException(status_code=401, detail="Unauthorised access")
     return folder
+
+
+def check_folder_not_archived(folder: Folder):
+    if folder.archived:
+        raise HTTPException(
+            status_code=400, detail="Cannot perform this action on an archived folder"
+        )
